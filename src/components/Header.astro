@@ -1,0 +1,48 @@
+---
+import { site } from '../config';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+
+const path = Astro.url.pathname;
+const lang = Astro.props.lang ?? (path.startsWith('/en') ? 'en' : 'ru');
+const isEn = lang === 'en';
+const base = isEn ? '/en' : '';
+const home = isEn ? '/en/' : '/';
+const isActive = (href: string) => (href === home ? path === home || path === '/' : path.startsWith(href));
+
+const ruHref = isEn ? path.replace(/^\/en/, '') || '/' : path;
+const enHref = isEn ? path : path === '/' ? '/en/' : `/en${path}`;
+
+const t = isEn
+  ? { nav: 'Main navigation', work: 'Work', about: 'About', cv: 'CV', lang: 'Language' }
+  : { nav: 'Основная навигация', work: 'Работы', about: 'Обо мне', cv: 'Резюме', lang: 'Язык' };
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={home}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      {isEn ? site.nameEn : site.name}
+    </a>
+    <nav class="nav" aria-label={t.nav}>
+      <a href={`${base}/work/`} aria-current={isActive(`${base}/work/`) ? 'page' : undefined}>{t.work}</a>
+      <a href={`${base}/about/`} aria-current={isActive(`${base}/about/`) ? 'page' : undefined}>{t.about}</a>
+      <a href={`${base}/cv/`} aria-current={isActive(`${base}/cv/`) ? 'page' : undefined}>{t.cv}</a>
+      <a class="nav__ext" href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      <span class="lang-switch" role="group" aria-label={t.lang}>
+        <a href={ruHref} class:list={['lang-switch__link', { 'is-active': !isEn }]} hreflang="ru" aria-current={!isEn ? 'true' : undefined}>RU</a>
+        <a href={enHref} class:list={['lang-switch__link', { 'is-active': isEn }]} hreflang="en" aria-current={isEn ? 'true' : undefined}>EN</a>
+      </span>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label={isEn ? 'Light theme' : 'Светлая тема'}
+        data-light-label={isEn ? 'Light theme' : 'Светлая тема'}
+        data-dark-label={isEn ? 'Dark theme' : 'Тёмная тема'}
+      >☾</button>
+    </nav>
+  </div>
+</header>

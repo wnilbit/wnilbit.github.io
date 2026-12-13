@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config';
+---
+
+<BaseLayout
+  lang="ru"
+  title="Обо мне"
+  description="Придумываю настольные приложения и довожу их до релиза вместе с ИИ-агентом: идея, сценарии, проверка и выпуск."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span> Обо мне</p>
+      <h1 class="page-title">Придумываю приложения и довожу их до релиза</h1>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: var(--s4)">
+    <div class="container">
+      <div class="panel">
+        <div class="split">
+          <div class="prose">
+            <p>
+              <strong>Привет. Меня зовут {site.name}.</strong> Я придумываю настольные
+              приложения и довожу их до релиза вместе с ИИ-агентом: сама формулирую идею
+              и сценарии, ставлю задачи, проверяю каждый экран и собираю установщик.
+            </p>
+            <p>
+              Работаю в поддержке в IT-компании, поэтому хорошо понимаю сменные графики,
+              перерывы и качество сервиса — этот опыт лёг в основу Opus.
+            </p>
+            <p>
+              Код пишет ИИ-агент — я не пишу его вручную. Моя работа — понять, что нужно
+              людям, разложить это на сценарии, объяснить задачу, поймать ошибки и не
+              выпустить сырое. В проектах ниже так собраны и интерфейс, и хранение данных,
+              и установщики.
+            </p>
+            <p>
+              Инструменты, с которыми я работаю: Tauri 2, Electron, React, Vue 3,
+              TypeScript, Rust и SQLite. Для скриптов и проверок — Python.
+            </p>
+            <p>
+              Ищу работу или стажировку, где ценят законченные продукты и умение доводить
+              до результата. {site.availability}.
+            </p>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt>Инструменты</dt>
+              <dd>Tauri 2, Electron, React, Vue 3, TypeScript, Rust, SQLite, Python</dd>
+            </div>
+            <div>
+              <dt>Что делаю</dt>
+              <dd>
+                Идея и сценарии, интерфейс, постановка задач ИИ-агенту, приёмка результата,
+                сборка и выпуск
+              </dd>
+            </div>
+            <div>
+              <dt>Чем могу быть полезна</dt>
+              <dd>
+                Настольное приложение под Windows и Linux, прототип за короткий срок,
+                доведение идеи или проекта до рабочей версии
+              </dd>
+            </div>
+            <div>
+              <dt>Контакты</dt>
+              <dd>
+                <a href={site.telegram} target="_blank" rel="noreferrer">Telegram</a> —
+                быстрее всего<br />
+                <a href={`mailto:${site.email}`}>{site.email}</a><br />
+                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title"><span class="section__num">01</span> Инструменты</h2>
+      </div>
+      <div class="cv__tags">
+        <span class="cv__tag">Tauri 2</span>
+        <span class="cv__tag">Rust</span>
+        <span class="cv__tag">React</span>
+        <span class="cv__tag">Vue 3</span>
+        <span class="cv__tag">Element Plus</span>
+        <span class="cv__tag">TypeScript</span>
+        <span class="cv__tag">Electron</span>
+        <span class="cv__tag">SQLite / файловое хранение</span>
+        <span class="cv__tag">PDF</span>
+        <span class="cv__tag">UI/UX</span>
+        <span class="cv__tag">Git</span>
+        <span class="cv__tag">Сборка и релиз десктоп-приложений</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

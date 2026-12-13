@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../config';
+
+const works = (await getCollection('workEn')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  lang="en"
+  title="CV"
+  description="CV: product-minded desktop app maker — idea, scenarios, acceptance and release with an AI agent; support background in IT."
+>
+  <div class="container">
+    <div class="cv">
+      <div class="cv__actions no-print">
+        <button class="button button--primary" id="print-btn" type="button">Download PDF</button>
+        <a class="button" href="/en/work/">See projects</a>
+      </div>
+
+      <div class="cv__sheet">
+        <header class="cv__head">
+          <div>
+            <h1 class="cv__name">{site.nameEn}</h1>
+            <p class="cv__role">{site.roleEn}</p>
+          </div>
+          <div class="cv__contact">
+            <a href={site.telegram} target="_blank" rel="noreferrer">t.me/nil_bit</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.github} target="_blank" rel="noreferrer">github.com/wnilbit</a>
+            <span>{site.locationEn}</span>
+          </div>
+        </header>
+
+        <section class="cv__section">
+          <h2>Summary</h2>
+          <div>
+            <p>
+              Product-minded maker: I come up with desktop apps and ship them together with an
+              AI agent. I work in customer support at an IT company, so I understand shifts,
+              tickets and service quality. I own the idea, scenarios, interface, acceptance,
+              build and release; the agent writes the code from my tasks.
+            </p>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Experience</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Support Specialist — Uber Systems Bel</span>
+                <span class="cv__item-meta">April 2025 — present</span>
+              </div>
+              <p>
+                Handling user requests at an IT company. I know shift schedules, breaks and
+                service quality from the inside — that experience shaped Opus.
+              </p>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Product-minded maker — personal projects</span>
+                <span class="cv__item-meta">2026 — present</span>
+              </div>
+              <p>
+                Shipped {works.length} apps: Opus (shift schedule and payroll), HR Department,
+                Grimnox (local notes) and a BG3 fan compendium. For each one — from idea and
+                scenarios to acceptance and release: setting tasks for the AI agent, checking
+                scenarios, building installers.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Other experience</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Administrator — Volnistik LLC</span>
+                <span class="cv__item-meta">2024</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Photographer — Popugaynya, Gomel</span>
+                <span class="cv__item-meta">2023 — 2024</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Bartender — Le Cafe, Gomel</span>
+                <span class="cv__item-meta">2022 — 2023</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Arcade hall operator — Zolotoy Faraon LLC</span>
+                <span class="cv__item-meta">2022</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">History teacher — School No. 2 named after N. P. Massonov, Svisloch</span>
+                <span class="cv__item-meta">2020 — 2022</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Projects</h2>
+          <div>
+            {works.map((item) => (
+              <div class="cv__item">
+                <div class="cv__item-head">
+                  <a class="cv__item-title" href={`/en/work/${item.id}/`}>{item.data.title}</a>
+                  <span class="cv__item-meta">{item.data.year} · {item.data.stack.slice(0, 3).join(', ')}</span>
+                </div>
+                <p>{item.data.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Tools & skills</h2>
+          <div class="cv__tags">
+            <span class="cv__tag">Tauri 2</span>
+            <span class="cv__tag">Rust</span>
+            <span class="cv__tag">React</span>
+            <span class="cv__tag">Vue 3</span>
+            <span class="cv__tag">Element Plus</span>
+            <span class="cv__tag">TypeScript</span>
+            <span class="cv__tag">Python</span>
+            <span class="cv__tag">Electron</span>
+            <span class="cv__tag">SQLite / file storage</span>
+            <span class="cv__tag">PDF</span>
+            <span class="cv__tag">UI/UX</span>
+            <span class="cv__tag">Adobe Photoshop</span>
+            <span class="cv__tag">Git</span>
+            <span class="cv__tag">Customer support</span>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Education</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Francisk Skorina Gomel State University</span>
+                <span class="cv__item-meta">2020</span>
+              </div>
+              <p>History, museology.</p>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Sukhoi State Technical University of Gomel</span>
+                <span class="cv__item-meta">2020</span>
+              </div>
+              <p>Professional development: web designer, programmer.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Languages</h2>
+          <div>
+            <p>Russian — native. English — basic; I read documentation and interfaces with a translator.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

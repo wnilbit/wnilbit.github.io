@@ -1,0 +1,19 @@
+{
+  "name": "wnilbit-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Ирина Дубровская",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "shot": "node tools/shot.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "description": "Портфолио: кейсы настольных приложений Opus, Grimnox, «Отдел кадров» и BG3 Compendium. Astro, тёмная тема, слайдер проектов.",
+  "license": "SEE LICENSE IN LICENSE"
+}

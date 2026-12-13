@@ -1,0 +1,34 @@
+---
+import { site } from '../config';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+
+const lang = Astro.props.lang ?? (Astro.url.pathname.startsWith('/en') ? 'en' : 'ru');
+const isEn = lang === 'en';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div>
+        <p><strong>{isEn ? site.nameEn : site.name}</strong></p>
+        <p class="pill" style="margin-top: 10px">
+          <span class="pill__dot" aria-hidden="true"></span>
+          {isEn ? site.roleEn : site.role}
+        </p>
+      </div>
+      <ul class="site-footer__contacts">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.telegram} target="_blank" rel="noreferrer">Telegram</a></li>
+        <li><a href={site.github} target="_blank" rel="noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© {year} {isEn ? site.nameEn : site.name}</span>
+      <span>{isEn ? 'Built with Astro' : 'Сделано на Astro'}</span>
+    </div>
+  </div>
+</footer>

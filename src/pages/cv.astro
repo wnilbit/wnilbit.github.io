@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../config';
+
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  lang="ru"
+  title="Резюме"
+  description="Резюме: продуктовый разработчик настольных приложений — идея, сценарии, приёмка и релиз вместе с ИИ-агентом; опыт поддержки в IT."
+>
+  <div class="container">
+    <div class="cv">
+      <div class="cv__actions no-print">
+        <button class="button button--primary" id="print-btn" type="button">Скачать PDF</button>
+        <a class="button" href="/work/">Смотреть проекты</a>
+      </div>
+
+      <div class="cv__sheet">
+        <header class="cv__head">
+          <div>
+            <h1 class="cv__name">{site.name}</h1>
+            <p class="cv__role">{site.role}</p>
+          </div>
+          <div class="cv__contact">
+            <a href={site.telegram} target="_blank" rel="noreferrer">t.me/nil_bit</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.github} target="_blank" rel="noreferrer">github.com/wnilbit</a>
+            <span>{site.location}</span>
+          </div>
+        </header>
+
+        <section class="cv__section">
+          <h2>Кратко</h2>
+          <div>
+            <p>
+              Продуктовый разработчик: придумываю настольные приложения и довожу их до релиза
+              вместе с ИИ-агентом. Работаю в поддержке в IT-компании — отсюда понимание смен,
+              обращений и качества сервиса. Отвечаю за идею, сценарии, интерфейс, приёмку,
+              сборку и выпуск; код пишет агент по моим задачам.
+            </p>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Опыт</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Специалист поддержки — Uber Systems Bel</span>
+                <span class="cv__item-meta">апрель 2025 — настоящее время</span>
+              </div>
+              <p>
+                Обработка обращений пользователей в IT-компании. Изнутри знаю сменные графики,
+                перерывы и качество сервиса — этот опыт лёг в основу Opus.
+              </p>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Продуктовый разработчик — личные проекты</span>
+                <span class="cv__item-meta">2026 — настоящее время</span>
+              </div>
+              <p>
+                Выпустила {works.length} приложения: график смен и зарплаты Opus, кадровую
+                программу «Отдел кадров», блокнот Grimnox и фан-компендиум по BG3. В каждом —
+                от идеи и сценариев до приёмки и релиза: постановка задач ИИ-агенту, проверка
+                сценариев, сборка установщиков.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Другой опыт</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Администратор — ООО «Волнистик»</span>
+                <span class="cv__item-meta">2024</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Фотограф — «Попугайня», Гомель</span>
+                <span class="cv__item-meta">2023 — 2024</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Бармен — Le Cafe, Гомель</span>
+                <span class="cv__item-meta">2022 — 2023</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Оператор зала игровых автоматов — ООО «Золотой фараон»</span>
+                <span class="cv__item-meta">2022</span>
+              </div>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Учитель истории — средняя школа №2 им. Н. П. Массонова, Свислочь</span>
+                <span class="cv__item-meta">2020 — 2022</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Проекты</h2>
+          <div>
+            {works.map((item) => (
+              <div class="cv__item">
+                <div class="cv__item-head">
+                  <a class="cv__item-title" href={`/work/${item.id}/`}>{item.data.title}</a>
+                  <span class="cv__item-meta">{item.data.year} · {item.data.stack.slice(0, 3).join(', ')}</span>
+                </div>
+                <p>{item.data.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Инструменты и навыки</h2>
+          <div class="cv__tags">
+            <span class="cv__tag">Tauri 2</span>
+            <span class="cv__tag">Rust</span>
+            <span class="cv__tag">React</span>
+            <span class="cv__tag">Vue 3</span>
+            <span class="cv__tag">Element Plus</span>
+            <span class="cv__tag">TypeScript</span>
+            <span class="cv__tag">Python</span>
+            <span class="cv__tag">Electron</span>
+            <span class="cv__tag">SQLite / файловое хранение</span>
+            <span class="cv__tag">PDF</span>
+            <span class="cv__tag">UI/UX</span>
+            <span class="cv__tag">Adobe Photoshop</span>
+            <span class="cv__tag">Git</span>
+            <span class="cv__tag">Поддержка пользователей</span>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Образование</h2>
+          <div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Гомельский государственный университет им. Ф. Скорины</span>
+                <span class="cv__item-meta">2020</span>
+              </div>
+              <p>Исторический факультет, историк, музеолог.</p>
+            </div>
+            <div class="cv__item">
+              <div class="cv__item-head">
+                <span class="cv__item-title">Гомельский государственный технический университет им. П. О. Сухого</span>
+                <span class="cv__item-meta">2020</span>
+              </div>
+              <p>Повышение квалификации: web-дизайнер, программист.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv__section">
+          <h2>Языки</h2>
+          <div>
+            <p>Русский — родной. Английский — базовый: документацию и интерфейсы читаю с переводчиком.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

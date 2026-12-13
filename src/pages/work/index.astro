@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectSlider from '../../components/ProjectSlider.astro';
+import { getCollection } from 'astro:content';
+
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const slides = works.map((item) => ({
+  title: item.data.title,
+  cover: item.data.cover,
+  href: `/work/${item.id}/`,
+  kicker: item.data.kicker,
+  tagline: item.data.tagline,
+  chips: item.data.chips.length > 0 ? item.data.chips : item.data.stack.slice(0, 3),
+  caption: item.data.caption,
+}));
+---
+
+<BaseLayout
+  lang="ru"
+  title="Работы"
+  description="Проекты: Opus, BG3 Compendium, Grimnox и «Отдел кадров» — настольные приложения для Windows и Linux."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span> Работы · {works.length}</p>
+      <h1 class="page-title">Проекты</h1>
+      <p class="lead">
+        Четыре продукта — от кадровой системы до фан-компендиума: всё придумала и довела
+        до релиза вместе с ИИ-агентом. У каждого — страница с задачей, решениями и результатом.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: var(--s5)">
+    <div class="container">
+      <ProjectSlider items={slides} lang="ru" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Страница не найдена">
+  <div class="container">
+    <div class="notfound">
+      <p class="notfound__code">Ошибка 404</p>
+      <h1>Такой страницы нет</h1>
+      <p class="lead" style="margin-top: 0">
+        Возможно, ссылка устарела. Посмотрите работы или вернитесь на главную.
+      </p>
+      <div class="hero-actions" style="margin-top: var(--s3)">
+        <a class="button button--primary" href="/">На главную</a>
+        <a class="button" href="/work/">Работы</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

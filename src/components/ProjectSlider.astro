@@ -1,0 +1,160 @@
+---
+export interface SlideItem {
+  title: string;
+  cover: string;
+  href: string;
+  kicker?: string;
+  tagline?: string;
+  chips: string[];
+  caption?: string;
+}
+
+interface Props {
+  items: SlideItem[];
+  lang?: 'ru' | 'en';
+}
+
+const { items, lang = 'ru' } = Astro.props;
+const total = String(items.length).padStart(2, '0');
+const t =
+  lang === 'en'
+    ? { region: 'Projects', slide: 'slide', of: 'of', more: 'View case', pick: 'Choose project' }
+    : { region: 'Проекты', slide: 'слайд', of: 'из', more: 'Смотреть кейс', pick: 'Выбор проекта' };
+---
+
+<section class="slider" data-slider tabindex="0" aria-roledescription="carousel" aria-label={t.region}>
+  <div class="slider__viewport">
+    <div class="slider__track" data-track>
+      {
+        items.map((item, i) => (
+          <article
+            class:list={['slide', { 'is-active': i === 0 }]}
+            data-slide
+            aria-roledescription={t.slide}
+            aria-label={`${i + 1} ${t.of} ${items.length}: ${item.title}`}
+            aria-hidden={i === 0 ? 'false' : 'true'}
+          >
+            <div class="slide__text">
+              {item.kicker && <p class="slide__kicker">{item.kicker}</p>}
+              <h2 class="slide__title">
+                <a href={item.href}>{item.title}</a>
+              </h2>
+              {item.tagline && <p class="slide__tagline">{item.tagline}</p>}
+              <ul class="slide__chips">
+                {item.chips.map((chip) => (
+                  <li class="chip">{chip}</li>
+                ))}
+              </ul>
+              <a class="slide__link" href={item.href}>
+                {t.more} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <figure class="slide__media">
+              <img
+                src={item.cover}
+                alt={`${item.title} screenshot`}
+                width="1600"
+                height="1000"
+                loading="eager"
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            </figure>
+            {item.caption && <p class="slide__caption">{item.caption}</p>}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="slider__bar">
+    <div class="slider__dots" role="tablist" aria-label={t.pick}>
+      {
+        items.map((item, i) => (
+          <button
+            type="button"
+            class:list={['slider__dot', { 'is-active': i === 0 }]}
+            data-dot={i}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={item.title}
+          />
+        ))
+      }
+    </div>
+    <div class="slider__meta">
+      <p class="slider__counter" aria-live="polite">
+        <span data-current>01</span> / {total}
+      </p>
+      <div class="slider__arrows">
+        <button type="button" class="slider__arrow" data-prev aria-label="Previous">←</button>
+        <button type="button" class="slider__arrow" data-next aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  function initSlider(root: HTMLElement) {
+    const track = root.querySelector<HTMLElement>('[data-track]');
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const current = root.querySelector<HTMLElement>('[data-current]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || slides.length === 0) return;
+
+    const total = slides.length;
+    let index = 0;
+    let startX: number | null = null;
+
+    const render = () => {
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if ('inert' in HTMLElement.prototype) {
+          (slide as HTMLElement & { inert: boolean }).inert = !active;
+        }
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+      if (current) current.textContent = pad(index + 1);
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === total - 1;
+    };
+
+    const go = (nextIndex: number) => {
+      index = Math.min(Math.max(nextIndex, 0), total - 1);
+      render();
+    };
+
+    prev?.addEventListener('click', () => go(index - 1));
+    next?.addEventListener('click', () => go(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') go(index - 1);
+      if (event.key === 'ArrowRight') go(index + 1);
+    });
+
+    root.addEventListener('pointerdown', (event) => {
+      startX = event.clientX;
+    });
+    root.addEventListener('pointerup', (event) => {
+      if (startX === null) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach(initSlider);
+</script>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectSlider from '../../components/ProjectSlider.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../config';
+
+const works = (await getCollection('workEn')).sort((a, b) => a.data.order - b.data.order);
+const featured = works.filter((w) => w.data.featured).slice(0, 6);
+const year = new Date().getFullYear();
+
+const slides = featured.map((item) => ({
+  title: item.data.title,
+  cover: item.data.cover,
+  href: `/en/work/${item.id}/`,
+  kicker: item.data.kicker,
+  tagline: item.data.tagline,
+  chips: item.data.chips.length > 0 ? item.data.chips : item.data.stack.slice(0, 3),
+  caption: item.data.caption,
+}));
+---
+
+<BaseLayout lang="en">
+  <section class="hero">
+    <div class="container">
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span> Portfolio · {year}</p>
+      <h1>
+        Desktop apps,
+        <span class="grad">shipped to release</span>
+      </h1>
+      <p class="lead">
+        I'm {site.nameEn}. I come up with products and build them together with an AI agent:
+        I set the tasks myself, review every screen and ship the result.
+      </p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="/en/work/">See the work</a>
+        <a class="button" href="/en/cv/">CV</a>
+      </div>
+      <ul class="chips">
+        <li class="chip">Windows · Linux</li>
+        <li class="chip">Tauri / Electron</li>
+        <li class="chip">Idea → AI agent → release</li>
+        <li class="chip">Review and shipping</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title"><span class="section__num">01</span> Selected work</h2>
+        <a class="section__more" href="/en/work/">All projects →</a>
+      </div>
+      <ProjectSlider items={slides} lang="en" />
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title"><span class="section__num">02</span> About me</h2>
+      </div>
+      <div class="panel">
+        <div class="split">
+          <div class="prose">
+            <p>
+              <strong>I come up with apps and ship them together with an AI agent.</strong>
+              The agent writes the code; I own the idea, the scenarios, the interface and the
+              acceptance: I check that everything works and build the installer. That's why the
+              portfolio shows finished products, not just screens.
+            </p>
+            <p>
+              I'm interested in desktop apps: how a person will actually use them matters.
+              Tauri, Electron, React and Vue are the tools I work with by setting tasks for the
+              agent and reviewing the result.
+            </p>
+            <p><a href="/en/about/">More about me →</a></p>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Tools</dt>
+              <dd>Tauri 2, Electron, React, Vue 3, TypeScript, Rust, SQLite</dd>
+            </div>
+            <div>
+              <dt>What I do</dt>
+              <dd>Idea, scenarios, interface, task setting, acceptance, build and release</dd>
+            </div>
+            <div>
+              <dt>Work format</dt>
+              <dd>{site.availabilityEn}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title"><span class="section__num">03</span> Contact</h2>
+      </div>
+      <div class="contact-panel">
+        <div>
+          <h3 class="panel-title">Let's talk about work</h3>
+          <p class="lead">
+            I'm open to job and internship offers.
+          </p>
+        </div>
+        <div class="hero-actions" style="margin-top: 0">
+          <a class="button button--primary" href={site.telegram} target="_blank" rel="noreferrer">Telegram ↗</a>
+          <a class="button" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

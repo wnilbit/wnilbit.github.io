@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+---
+
+<BaseLayout
+  lang="en"
+  title="About"
+  description="I come up with desktop apps and ship them together with an AI agent: idea, scenarios, review and release."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span> About me</p>
+      <h1 class="page-title">I come up with apps and ship them</h1>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: var(--s4)">
+    <div class="container">
+      <div class="panel">
+        <div class="split">
+          <div class="prose">
+            <p>
+              <strong>Hi, I'm {site.nameEn}.</strong> I come up with desktop apps and ship them
+              together with an AI agent: I shape the idea and the scenarios, set tasks, review
+              every screen and build the installer.
+            </p>
+            <p>
+              I work in customer support at an IT company, so I understand shift schedules,
+              breaks and service quality from the inside — that experience shaped Opus.
+            </p>
+            <p>
+              The AI agent writes the code — I don't code by hand. My job is to understand what
+              people need, break it into scenarios, explain the task, catch mistakes and not
+              ship something raw. In the projects below the UI, the data storage and the
+              installers were built this way.
+            </p>
+            <p>
+              Tools I work with: Tauri 2, Electron, React, Vue 3, TypeScript, Rust and SQLite.
+              Python for scripts and checks.
+            </p>
+            <p>
+              I'm looking for a job or internship where finished products and follow-through
+              matter. {site.availabilityEn}.
+            </p>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt>Tools</dt>
+              <dd>Tauri 2, Electron, React, Vue 3, TypeScript, Rust, SQLite, Python</dd>
+            </div>
+            <div>
+              <dt>What I do</dt>
+              <dd>
+                Idea and scenarios, interface, setting tasks for an AI agent, acceptance,
+                build and release
+              </dd>
+            </div>
+            <div>
+              <dt>How I can help</dt>
+              <dd>
+                A desktop app for Windows and Linux, a prototype in a short time, taking an
+                idea or an existing project to a working version
+              </dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <a href={site.telegram} target="_blank" rel="noreferrer">Telegram</a> —
+                fastest<br />
+                <a href={`mailto:${site.email}`}>{site.email}</a><br />
+                <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title"><span class="section__num">01</span> Tools</h2>
+      </div>
+      <div class="cv__tags">
+        <span class="cv__tag">Tauri 2</span>
+        <span class="cv__tag">Rust</span>
+        <span class="cv__tag">React</span>
+        <span class="cv__tag">Vue 3</span>
+        <span class="cv__tag">Element Plus</span>
+        <span class="cv__tag">TypeScript</span>
+        <span class="cv__tag">Electron</span>
+        <span class="cv__tag">SQLite / file storage</span>
+        <span class="cv__tag">PDF</span>
+        <span class="cv__tag">UI/UX</span>
+        <span class="cv__tag">Git</span>
+        <span class="cv__tag">Desktop build and release</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
